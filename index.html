@@ -915,10 +915,18 @@
       const terminalHistory = document.querySelector('#terminal-history');
       const terminalBox = document.querySelector('#interactive-terminal');
 
+      const escapeHtml = (str) => String(str).replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[ch]));
+
       const appendTerminalRow = (cmd, outputHtml, isHighlight = false) => {
         const row = document.createElement('div');
         row.className = 'terminal-row';
-        row.innerHTML = `<span class="prompt">$</span><span>${cmd}</span>`;
+        row.innerHTML = `<span class="prompt">$</span><span>${escapeHtml(cmd)}</span>`;
         terminalHistory.appendChild(row);
 
         if (outputHtml) {
@@ -1044,7 +1052,7 @@
                 break;
 
               default:
-                appendTerminalRow(rawCmd, `Böyle bir komut yok: <strong>${rawCmd}</strong>. Listeyi görmek için <strong>help</strong> yaz.`);
+                appendTerminalRow(rawCmd, `Böyle bir komut yok: <strong>${escapeHtml(rawCmd)}</strong>. Listeyi görmek için <strong>help</strong> yaz.`);
             }
           }
         });

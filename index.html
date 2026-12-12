@@ -389,6 +389,14 @@
     .cv-toolbar div { display: flex; gap: 8px; }
     .cv-toolbar button { padding: 9px 13px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); background: var(--paper); cursor: pointer; }
     .cv-sheet { padding: clamp(26px,6vw,64px); }
+    .cv-sheet[hidden] { display: none; }
+    .cv-toolbar .cv-lang { gap: 0; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); }
+    .cv-toolbar .cv-lang button { padding: 6px 11px; border: 0; font: 500 .78rem var(--font-mono); color: var(--muted); background: transparent; }
+    .cv-toolbar .cv-lang button[aria-pressed="true"] { color: var(--paper); background: var(--ink); }
+    .cv-toolbar-left { align-items: center; gap: 12px !important; }
+    .cv-toolbar button { white-space: nowrap; }
+    .cv-contact { overflow-wrap: anywhere; }
+    @media (max-width: 620px) { .cv-toolbar, .cv-toolbar > div { flex-wrap: wrap; } .cv-toolbar strong { display: none; } }
     .cv-sheet h2 { margin: 0 0 5px; font: 700 clamp(2rem,5vw,3.5rem)/1 var(--font-sans); letter-spacing: -.05em; }
     .cv-contact { margin: 0 0 38px; color: var(--muted); font: 500 .76rem/1.75 var(--font-mono); }
     .cv-block { display: grid; grid-template-columns: 130px 1fr; gap: 24px; padding: 24px 0; border-top: 1px solid var(--line); }
@@ -652,10 +660,10 @@
 
   <dialog class="cv-dialog" id="cv-dialog" aria-labelledby="cv-title">
     <div class="cv-toolbar">
-      <strong>Özgeçmiş · Tek dosyaya gömülü</strong>
+      <div class="cv-toolbar-left"><div class="cv-lang" role="group" aria-label="Dil / Language"><button type="button" data-cv-switch="tr" aria-pressed="true">TR</button><button type="button" data-cv-switch="en" aria-pressed="false">EN</button></div><strong id="cv-toolbar-title">Özgeçmiş · Tek dosyaya gömülü</strong></div>
       <div><button id="cv-print" type="button">PDF olarak kaydet / Yazdır</button><button id="cv-close" type="button" aria-label="Özgeçmişi kapat">Kapat ×</button></div>
     </div>
-    <article class="cv-sheet">
+    <article class="cv-sheet" lang="tr" data-cv-lang="tr">
       <h2 id="cv-title">Mehmet Emin Akkaya</h2>
       <!-- Numara parçalı tutulup çalışma anında birleştirilir: sayfa kaynağında
            tek parça telefon dizgisi yok, naif scraper'lar boş döner. -->
@@ -703,6 +711,55 @@
       <section class="cv-block">
         <h3>Sertifikalar</h3>
         <div><ul><li>Google YZTA — Derin Öğrenme Eğitimi (2026)</li><li>Google — Introduction to Artificial Intelligence (2026)</li><li>Google — Project Management Foundations (2026)</li><li>Google — Project Initiation: Starting a Successful Project (2026)</li><li>Google — Project Planning: Putting It All Together (2026)</li><li>Cloud and DevOps MiniCamp — Globally Check (2025)</li></ul></div>
+      </section>
+    </article>
+
+    <article class="cv-sheet" lang="en" data-cv-lang="en" hidden>
+      <h2 id="cv-title-en">Mehmet Emin Akkaya</h2>
+      <p class="cv-contact">Sarıyer / İstanbul · <span class="cv-phone" data-cc="+90" data-n1="552" data-n2="245" data-n3="0003">+90 5·· ··· ····</span> · <a href="mailto:mehmeteminakkaya12@gmail.com">mehmeteminakkaya12@gmail.com</a><br>linkedin.com/in/mehmeteminakkaya · github.com/mehmeteminakkaya</p>
+
+      <section class="cv-block">
+        <h3>About</h3>
+        <div><p>Computer Engineering student at Istinye University. I build Android apps with Kotlin and backends with Python and FastAPI, and over the past year most of my projects have used large language model APIs. I enjoy analytical thinking, learn quickly and focus on solutions. I take responsibility, work well in teams and carry out my work with discipline.</p></div>
+      </section>
+
+      <section class="cv-block">
+        <h3>Education</h3>
+        <div>
+          <div class="cv-entry"><h4>Istinye University · Computer Engineering (100% English)</h4><span class="cv-date">OCT 2023 — 2027</span><p>Coursework in software development, algorithms, data structures and computer systems.</p></div>
+          <div class="cv-entry"><h4>Google Artificial Intelligence and Technology Academy</h4><span class="cv-date">DEC 2025 — PRESENT</span><ul><li>Selected as one of 1,500 scholarship holders across Türkiye in a program run by Google Türkiye with the Ministry of Industry and Technology.</li><li>Training in artificial intelligence, data analysis and deep learning; completed the Deep Learning Training in June 2026.</li></ul></div>
+        </div>
+      </section>
+
+      <section class="cv-block">
+        <h3>Experience</h3>
+        <div>
+          <div class="cv-entry"><h4>Emlak Yönetim Hizmetleri A.Ş. · Computer Engineering Intern</h4><span class="cv-date">JUN 2026 — AUG 2026</span><ul><li>Worked with the team on IT infrastructure, network management and system administration.</li><li>Built a mobile and web-based live shuttle tracking app (Shuttle Route Tracker) for company employees.</li></ul></div>
+          <div class="cv-entry"><h4>Informatics Club · Vice President</h4><span class="cv-date">OCT 2023 — PRESENT</span><ul><li>Plan technology-focused events and projects and run software workshops.</li><li>Coordinate the team and process for artificial intelligence and entrepreneurship seminars.</li></ul></div>
+        </div>
+      </section>
+
+      <section class="cv-block">
+        <h3>Projects</h3>
+        <div>
+          <div class="cv-entry"><h4>KobiFlow (Google Hackathon Finalist)</h4><ul><li>Management panel for small businesses with multi-warehouse stock tracking and a B2B order flow. FastAPI / SQLAlchemy backend, React frontend.</li><li>Reads supplier invoices from photos and splits them into line items using Llama 3.2 Vision, with Tesseract as a fallback.</li></ul></div>
+          <div class="cv-entry"><h4>Mİ-GO</h4><ul><li>Android app (Kotlin, Jetpack Compose) that suggests professions and a roadmap to high school and university students based on their skills and goals.</li><li>Uses YÖK Atlas program data and aims to guide students who are undecided about their careers.</li><li>No API key on the client: model calls go through a Cloudflare Worker to NVIDIA NIM.</li></ul></div>
+          <div class="cv-entry"><h4>Shuttle Route Tracker (Internship Project)</h4><ul><li>Built a mobile and web-based live shuttle tracking app for company employees during my internship at Emlak Yönetim.</li><li>Driver panel: add/remove passengers, change routes and share live location. Passenger panel: track the shuttle in real time and pick a shuttle based on the day's destination.</li></ul></div>
+          <div class="cv-entry"><h4>BenimHakkımda (Interview Simulator)</h4><ul><li>Interview practice site that asks questions and scores spoken or written answers against the STAR method.</li><li>The server is a single Node.js file with zero npm dependencies; models run through NVIDIA NIM.</li></ul></div>
+          <div class="cv-entry"><h4>Study Buddy (ESP32-S3)</h4><ul><li>A voice-enabled pomodoro buddy for your desk: firmware with an environment sensor, OLED display and microphone.</li><li>Speech is transcribed with Wit.ai, replies are generated with Groq / Llama 3.1 and spoken with VoiceRSS.</li></ul></div>
+          <div class="cv-entry"><h4>ToDoGemini</h4><ul><li>To-do list service (FastAPI, SQLAlchemy) that uses Gemini to break large tasks into sub-steps.</li><li>Schema changes are managed with Alembic; the whole stack runs on Docker.</li></ul></div>
+          <div class="cv-entry"><h4>Wayora (Course Project · Scrum Master)</h4><ul><li>AI-assisted web app (React, TypeScript, Node.js, PostgreSQL) that builds a day-by-day travel plan from preferences, budget and duration.</li><li>Istinye JOB-191 course project; Scrum Master of a 5-person team.</li></ul></div>
+        </div>
+      </section>
+
+      <section class="cv-block">
+        <h3>Technical Skills</h3>
+        <div><ul><li>Languages: Python, Kotlin, C++, C#, JavaScript / TypeScript</li><li>Backend &amp; Web: FastAPI, SQLAlchemy, Alembic, Node.js, .NET, React</li><li>Mobile &amp; Embedded: Android Studio, Jetpack Compose, ESP32-S3</li><li>AI: LLM API integration (Gemini, NVIDIA NIM, Groq), Llama 3.2 Vision</li><li>Tools: Git, Docker, Cloudflare Workers, Vercel</li></ul></div>
+      </section>
+
+      <section class="cv-block">
+        <h3>Certifications</h3>
+        <div><ul><li>Google AI &amp; Technology Academy — Deep Learning Training (2026)</li><li>Google — Introduction to Artificial Intelligence (2026)</li><li>Google — Project Management Foundations (2026)</li><li>Google — Project Initiation: Starting a Successful Project (2026)</li><li>Google — Project Planning: Putting It All Together (2026)</li><li>Cloud and DevOps MiniCamp — Globally Check (2025)</li></ul></div>
       </section>
     </article>
   </dialog>
@@ -1108,6 +1165,27 @@
         cvDialog.close();
       });
       document.querySelector('#cv-print').addEventListener('click', () => window.print());
+      // TR / EN özgeçmiş geçişi: yalnızca görünen sayfa yazdırılır.
+      const cvLabels = {
+        tr: { title: 'Özgeçmiş · Tek dosyaya gömülü', print: 'PDF olarak kaydet / Yazdır', close: 'Kapat ×', closeAria: 'Özgeçmişi kapat', heading: 'cv-title' },
+        en: { title: 'Résumé · Embedded in one file', print: 'Save as PDF / Print', close: 'Close ×', closeAria: 'Close résumé', heading: 'cv-title-en' }
+      };
+      const setCvLang = lang => {
+        const l = cvLabels[lang];
+        cvDialog.querySelectorAll('[data-cv-lang]').forEach(sheet => { sheet.hidden = sheet.dataset.cvLang !== lang; });
+        cvDialog.querySelectorAll('[data-cv-switch]').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.cvSwitch === lang)));
+        document.querySelector('#cv-toolbar-title').textContent = l.title;
+        document.querySelector('#cv-print').textContent = l.print;
+        const closeBtn = document.querySelector('#cv-close');
+        closeBtn.textContent = l.close;
+        closeBtn.setAttribute('aria-label', l.closeAria);
+        cvDialog.setAttribute('aria-labelledby', l.heading);
+        cvDialog.scrollTop = 0;
+      };
+      cvDialog.querySelectorAll('[data-cv-switch]').forEach(btn => btn.addEventListener('click', () => {
+        playSound(650, 'sine', 0.04);
+        setCvLang(btn.dataset.cvSwitch);
+      }));
       cvDialog.addEventListener('click', event => {
         if (event.target === cvDialog) {
           playSound(350, 'sine', 0.04);
@@ -1132,11 +1210,10 @@
       addEventListener('scroll', updateProgress, { passive:true });
 
       // CV telefonunu parçalardan kur.
-      const cvPhone = document.querySelector('#cv-phone');
-      if (cvPhone) {
+      document.querySelectorAll('#cv-phone, .cv-phone').forEach(cvPhone => {
         const { cc, n1, n2, n3 } = cvPhone.dataset;
         cvPhone.textContent = `${cc} ${n1} ${n2} ${n3}`;
-      }
+      });
 
       // Mobil sekme barında bulunduğun bölümü işaretle.
       const tabLinks = [...document.querySelectorAll('.tabbar a')];

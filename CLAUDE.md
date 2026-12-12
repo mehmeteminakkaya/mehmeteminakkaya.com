@@ -56,6 +56,7 @@ There is nothing to build, lint, or test. "Verifying a change" means opening the
 - **Reveal animations**: elements get `class="reveal"` and an `IntersectionObserver` adds `.visible`. Note line 309 intentionally forces `.reveal { opacity: 1 }` as a no-JS/slow-optimizer fallback — the observer is progressive enhancement, so content must be readable without it.
 - **Turkish locale**: use `toLocaleLowerCase('tr')` / `toLocaleUpperCase('tr')` for any user-typed string comparison (dotted/dotless İ/ı). The command palette filter already does.
 - **CV printing**: `@media print` hides `body > *:not(.cv-dialog)`, so `#cv-print` → `window.print()` produces a clean PDF from the `<dialog>` markup. Print output is the only "export"; keep CV blocks `break-inside: avoid`.
+- **The CV dialog is bilingual (2026-12-13)**: two `article.cv-sheet[data-cv-lang]` (tr, en), switched by the `[data-cv-switch]` TR/EN buttons in the toolbar via `setCvLang()`, which also swaps the toolbar labels and `aria-labelledby`. Only the visible sheet prints. Any CV change must be made in **both** sheets; the masters are the two PDFs in `Belgeler\Cv ve Belgeler` (copies sit in this repo and in `PROJELERİM`). Phone spans are filled from `#cv-phone, .cv-phone`.
 - **Easter eggs**: typing `mea` anywhere and the palette's `chaos` action toggle `body.chaos`.
 
 ## Auditing contrast in the browser — two traps that produce fake results
